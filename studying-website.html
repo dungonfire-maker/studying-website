@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Studying Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#eef3fb; --surface:#ffffff; --surface2:#e3ebfa; --ink:#14213d; --muted:#52607d;
+    --line:#c9d6ee; --brand:#2456d6; --brand-ink:#ffffff; --accent:#ffb703; --accent-ink:#3a2a00;
+    --teal:#0a9396; --good:#127a43; --good-bg:#dcf5e6; --bad:#b42318; --bad-bg:#fde4e1;
+    --card-front:#2456d6; --card-back:#0a9396; --shadow:0 10px 28px rgba(20,33,61,.13);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0d1526; --surface:#16223d; --surface2:#1d2c4d; --ink:#eef3ff; --muted:#a9b8d6;
+      --line:#2c3f68; --brand:#5b83f0; --brand-ink:#ffffff; --accent:#ffb703; --accent-ink:#3a2a00;
+      --teal:#2ec4c6; --good:#5fd598; --good-bg:#123524; --bad:#ff9a8f; --bad-bg:#3d1a16;
+      --card-front:#2b4fa8; --card-back:#0b6e70; --shadow:0 10px 28px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;font-size:17px;line-height:1.5}
+  h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.12;margin:0}
+  p{margin:0}
+  button{font:inherit;font-weight:800;cursor:pointer;border:2px solid transparent;border-radius:14px;padding:.65rem 1.1rem;background:var(--surface2);color:var(--ink);transition:transform .12s ease,background .12s ease}
+  button:hover{transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .btn-primary{background:var(--brand);color:var(--brand-ink)}
+  .btn-accent{background:var(--accent);color:var(--accent-ink)}
+  .btn-good{background:var(--good-bg);color:var(--good)}
+  .btn-ghost{background:transparent;border-color:var(--line)}
+  .btn-danger{background:transparent;color:var(--bad);border-color:var(--line)}
+  button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:.65rem .85rem;width:100%}
+  textarea{resize:vertical;line-height:1.55}
+  label{font-weight:800;font-size:.92rem;display:block;margin-bottom:.35rem}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 1rem 3rem}
+
+  /* Hero */
+  .hero{padding:1.6rem 0 1.1rem}
+  .hero h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;max-width:16ch}
+  .hero h1 .hl{background:var(--accent);color:var(--accent-ink);border-radius:.35em;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .hero p{color:var(--muted);font-weight:600;margin-top:.6rem;max-width:52ch}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.2rem}
+  .step{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;display:flex;gap:.75rem;align-items:flex-start}
+  .step .num{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--brand);color:#fff;font-family:"Baloo 2";font-weight:800;display:grid;place-items:center;font-size:1.1rem}
+  .step:nth-child(2) .num{background:var(--teal)}
+  .step:nth-child(3) .num{background:var(--accent);color:var(--accent-ink)}
+  .step b{display:block}
+  .step span{color:var(--muted);font-size:.92rem;font-weight:600;line-height:1.35;display:block}
+  @media(max-width:640px){.steps{grid-template-columns:1fr}.step{padding:.75rem .9rem}}
+
+  /* Tabs */
+  .tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:.7rem 0 .6rem;display:flex;flex-wrap:wrap;gap:.5rem}
+  .tab{border-radius:999px;border:2px solid var(--line);background:var(--surface);padding:.55rem 1.05rem}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .tab .count{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:0 .45em;font-size:.82em;margin-left:.35em}
+
+  .panel{display:none}
+  .panel.active{display:block}
+  .card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow)}
+  .card + .card{margin-top:1rem}
+  .card h2{font-size:1.55rem;margin-bottom:.35rem}
+  .sub{color:var(--muted);font-weight:600;margin-bottom:1rem}
+  .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+  .row > *{flex:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+  .hint{font-size:.9rem;color:var(--muted);font-weight:600}
+  .msg{border-radius:14px;padding:.8rem 1rem;font-weight:800;display:none;margin-top:1rem}
+  .msg.show{display:block}
+  .msg.ok{background:var(--good-bg);color:var(--good)}
+  .msg.warn{background:var(--bad-bg);color:var(--bad)}
+  details{margin-top:1rem;border:2px dashed var(--line);border-radius:14px;padding:.4rem 1rem}
+  summary{cursor:pointer;font-weight:800;display:flex;align-items:center}
+  details pre{background:var(--surface2);border-radius:10px;padding:.8rem;overflow-x:auto;font-size:.9rem;line-height:1.6;white-space:pre-wrap}
+  .subject-row{display:flex;flex-wrap:wrap;gap:.45rem;margin:.2rem 0 1rem}
+  .chip{border-radius:999px;padding:.45rem .95rem;border:2px solid var(--line);background:var(--surface);font-size:.95rem}
+  .chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+  /* Card list */
+  .deck-head{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+  .deck-head h2{margin:0}
+  .search{max-width:280px}
+  .cardlist{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+  .cardlist li{display:flex;gap:.8rem;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:.75rem .95rem}
+  .cardlist .q{font-weight:900}
+  .cardlist .a{color:var(--muted);font-weight:600}
+  .cardlist .del{margin-left:auto;flex:none;padding:.35rem .7rem;min-height:2.4rem}
+  .tag{flex:none;font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:.2rem .6rem;background:var(--surface);color:var(--muted);margin-top:.2rem}
+  .tag.known{background:var(--good-bg);color:var(--good)}
+  .tag.learning{background:var(--bad-bg);color:var(--bad)}
+  .empty{text-align:center;padding:2rem 1rem;color:var(--muted);font-weight:700}
+  .empty .big{font-size:2.4rem;display:block;margin-bottom:.4rem}
+
+  /* Flashcards */
+  .progress{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:.4rem 0 .9rem}
+  .progress > div{height:100%;background:var(--teal);border-radius:999px;transition:width .3s ease;width:0}
+  .flash{perspective:1200px;cursor:pointer;border:none;padding:0;background:none;width:100%;text-align:center}
+  .flash-inner{position:relative;transition:transform .45s ease;transform-style:preserve-3d;min-height:300px}
+  .flash.flipped .flash-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:2rem 1.5rem;color:#fff;box-shadow:var(--shadow)}
+  .face.front{background:var(--card-front)}
+  .face.back{background:var(--card-back);transform:rotateY(180deg)}
+  .face .side{font-size:.8rem;font-weight:900;text-transform:uppercase;letter-spacing:.14em;opacity:.85}
+  .face .text{font-family:"Baloo 2";font-size:clamp(1.5rem,4.5vw,2.3rem);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+  .face .tap{font-weight:700;opacity:.85;font-size:.95rem}
+  .flash-controls{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.1rem}
+  .statline{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-weight:800;color:var(--muted);margin-bottom:.6rem}
+  .statline b{color:var(--ink)}
+
+  /* Quiz */
+  .options{display:grid;gap:.6rem;margin-top:1rem}
+  .option{text-align:left;background:var(--surface2);border:2px solid var(--line);padding:.85rem 1.05rem;font-weight:700}
+  .option.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+  .option.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .quiz-q{font-family:"Baloo 2";font-size:clamp(1.4rem,4vw,2rem);font-weight:700;line-height:1.3}
+  .scorebar{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-weight:800;color:var(--muted);margin-bottom:1rem}
+  .scorebar b{color:var(--ink)}
+
+  /* Simple */
+  .summary-out{background:var(--surface2);border-radius:16px;padding:1.1rem 1.2rem;margin-top:1rem;display:none}
+  .summary-out.show{display:block}
+  .summary-out ul{margin:.4rem 0 0;padding-left:1.3rem;display:grid;gap:.45rem;font-weight:700}
+  .keywords{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+  .keywords span{background:var(--accent);color:var(--accent-ink);font-weight:900;border-radius:999px;padding:.25rem .8rem;font-size:.9rem}
+  .shrink{font-weight:900;color:var(--teal)}
+
+  /* Timer */
+  .timer-wrap{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center}
+  @media(max-width:640px){.timer-wrap{grid-template-columns:1fr;justify-items:center;text-align:center}}
+  .ring{position:relative;width:230px;height:230px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .track{stroke:var(--surface2)}
+  .ring .bar{stroke:var(--teal);transition:stroke-dashoffset .5s linear}
+  .ring .time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .time b{font-family:"Baloo 2";font-size:3rem;line-height:1}
+  .ring .time span{color:var(--muted);font-weight:800}
+  .plan-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.55rem;counter-reset:plan}
+  .plan-list li{display:flex;gap:.8rem;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:.8rem 1rem;font-weight:700}
+  .plan-list li::before{counter-increment:plan;content:counter(plan);flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--brand);color:#fff;font-family:"Baloo 2";font-weight:800;display:grid;place-items:center}
+  .plan-list .mins{margin-left:auto;flex:none;color:var(--muted);font-weight:900;white-space:nowrap}
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem;margin-top:1rem}
+  .tip{background:var(--surface2);border-radius:16px;padding:1rem}
+  .tip b{display:block;margin-bottom:.25rem}
+  .tip p{color:var(--muted);font-weight:600;font-size:.95rem}
+  footer{margin-top:2.2rem;color:var(--muted);font-weight:600;font-size:.92rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Study anything. <span class="hl">In simple steps.</span></h1>
+    <p>Paste your notes from any subject. This turns them into flashcards and a quiz, and shrinks long notes into short, basic words.</p>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><div><b>Paste your notes</b><span>Any subject, any topic. One idea per line works best.</span></div></div>
+      <div class="step"><span class="num">2</span><div><b>Flip the cards</b><span>Guess the answer out loud, then flip to check.</span></div></div>
+      <div class="step"><span class="num">3</span><div><b>Quiz yourself</b><span>Answer questions until they feel easy. That's when you know it.</span></div></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Study tools">
+    <button class="tab" role="tab" id="tab-make" aria-selected="true" aria-controls="panel-make">✏️ Make cards<span class="count" id="tab-count" hidden>0</span></button>
+    <button class="tab" role="tab" id="tab-cards" aria-selected="false" aria-controls="panel-cards">🃏 Flashcards</button>
+    <button class="tab" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz">🎯 Quiz</button>
+    <button class="tab" role="tab" id="tab-simple" aria-selected="false" aria-controls="panel-simple">💡 Make it simple</button>
+    <button class="tab" role="tab" id="tab-timer" aria-selected="false" aria-controls="panel-timer">⏱️ Timer &amp; plan</button>
+  </nav>
+
+  <!-- MAKE CARDS -->
+  <section class="panel active" id="panel-make" role="tabpanel" aria-labelledby="tab-make">
+    <div class="card">
+      <h2>1. Paste your notes</h2>
+      <p class="sub">Copy notes from class, a textbook, or a website. Each line becomes one flashcard.</p>
+
+      <label id="subject-label">Subject (pick one, or skip it)</label>
+      <div class="subject-row" role="group" aria-labelledby="subject-label" id="subjects"></div>
+
+      <label for="notes">Your notes</label>
+      <textarea id="notes" rows="9" placeholder="Photosynthesis: plants make food from sunlight, water, and air
+Capital of France = Paris
+Mitochondria - the part of the cell that makes energy
+What year did WWII end? 1945"></textarea>
+      <p class="hint" style="margin-top:.5rem">Your cards stay on this page while it's open. Copy or download them below if you want to keep them.</p>
+
+      <div class="row" style="margin-top:1rem">
+        <button class="btn-primary" id="make-btn">Make my flashcards →</button>
+        <button class="btn-ghost" id="example-btn">Try an example first</button>
+      </div>
+      <div class="msg" id="make-msg" role="status" aria-live="polite"></div>
+
+      <details>
+        <summary>How should I write my notes?</summary>
+        <p class="hint" style="margin-top:.5rem">Any of these work. The part before the mark goes on the front of the card, the part after goes on the back:</p>
+        <pre>Term: what it means
+Term = what it means
+Term - what it means
+What is the question? The answer
+- bullet points work too</pre>
+        <p class="hint">No mark on a line? It still becomes a card — the front asks what you remember about it.</p>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>Or add one card yourself</h2>
+      <p class="sub">Good for one fact you keep forgetting.</p>
+      <div class="grid2">
+        <div>
+          <label for="manual-front">Front of card (the question)</label>
+          <input id="manual-front" type="text" placeholder="e.g. What is 7 × 8?">
+        </div>
+        <div>
+          <label for="manual-back">Back of card (the answer)</label>
+          <input id="manual-back" type="text" placeholder="e.g. 56">
+        </div>
+      </div>
+      <div class="row" style="margin-top:1rem">
+        <button class="btn-accent" id="manual-btn">Add this card</button>
+      </div>
+    </div>
+
+    <div class="card" id="deck-card">
+      <div class="deck-head">
+        <h2>Your cards <span id="deck-count" class="hint"></span></h2>
+        <input class="search" id="search" type="search" placeholder="Search your cards…" aria-label="Search your cards">
+      </div>
+      <div id="deck-empty" class="empty">
+        <span class="big">🗂️</span>
+        No cards yet. Paste some notes above, or tap “Try an example first.”
+      </div>
+      <ul class="cardlist" id="cardlist"></ul>
+      <div class="row" id="deck-actions" style="margin-top:1.1rem" hidden>
+        <button class="btn-primary" data-goto="cards">Start flashcards →</button>
+        <button class="btn-ghost" id="copy-btn">Copy all cards</button>
+        <button class="btn-ghost" id="download-btn">Download as text file</button>
+        <button class="btn-danger" id="clear-btn">Delete all cards</button>
+      </div>
+      <div class="msg" id="deck-msg" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards">
+    <div class="card">
+      <h2>Flashcards</h2>
+      <p class="sub">Read the front. Say your answer out loud. Then flip the card to check. Guessing first is what makes it stick.</p>
+      <div id="flash-empty" class="empty">
+        <span class="big">🃏</span>
+        You need some cards first.<br>
+        <button class="btn-primary" data-goto="make" style="margin-top:1rem">Make cards from my notes</button>
+      </div>
+      <div id="flash-area" hidden>
+        <div class="statline">
+          <span>Card <b id="flash-pos">1 / 1</b></span>
+          <span>✅ Know it: <b id="stat-known">0</b></span>
+          <span>🔁 Still learning: <b id="stat-learning">0</b></span>
+        </div>
+        <div class="progress" aria-hidden="true"><div id="flash-progress"></div></div>
+        <button class="flash" id="flash" aria-label="Flashcard. Activate to flip it over.">
+          <div class="flash-inner">
+            <div class="face front">
+              <span class="side">Question</span>
+              <span class="text" id="flash-front"></span>
+              <span class="tap">Tap the card to flip it</span>
+            </div>
+            <div class="face back">
+              <span class="side">Answer</span>
+              <span class="text" id="flash-back"></span>
+              <span class="tap">Tap to flip back</span>
+            </div>
+          </div>
+        </button>
+        <div class="flash-controls">
+          <button class="btn-ghost" id="prev-btn">← Back</button>
+          <button class="btn-good" id="know-btn">✅ I know this</button>
+          <button class="btn-accent" id="learning-btn">🔁 Still learning</button>
+          <button class="btn-ghost" id="next-btn">Next →</button>
+        </div>
+        <div class="flash-controls">
+          <button class="btn-ghost" id="shuffle-btn">🔀 Shuffle cards</button>
+          <button class="btn-ghost" id="speak-btn">🔊 Read it out loud</button>
+          <button class="btn-ghost" id="only-learning-btn" aria-pressed="false">Only cards I'm still learning</button>
+        </div>
+        <p class="hint" style="text-align:center;margin-top:.8rem">Keyboard: space flips the card, arrow keys move between cards.</p>
+        <div class="msg" id="flash-msg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+    <div class="card">
+      <h2>Quiz yourself</h2>
+      <p class="sub">Questions come from your own cards. Pick the right answer. Wrong answers come back until you get them right.</p>
+
+      <div id="quiz-start">
+        <div class="empty" id="quiz-empty">
+          <span class="big">🎯</span>
+          <span id="quiz-empty-text">You need at least 4 cards for a quiz.</span><br>
+          <button class="btn-primary" data-goto="make" style="margin-top:1rem">Make cards from my notes</button>
+        </div>
+        <div id="quiz-ready" hidden>
+          <p style="font-weight:800;margin-bottom:1rem" id="quiz-ready-text"></p>
+          <div class="row">
+            <button class="btn-primary" id="quiz-start-btn">Start the quiz →</button>
+            <button class="btn-ghost" id="quiz-start-typed-btn">Type my answers instead</button>
+          </div>
+          <p class="hint" style="margin-top:.7rem">Typing your answer is harder — and it makes you remember better.</p>
+        </div>
+      </div>
+
+      <div id="quiz-play" hidden>
+        <div class="scorebar">
+          <span>Question <b id="quiz-pos">1</b></span>
+          <span>Score <b id="quiz-score">0</b></span>
+          <span>🔥 Streak <b id="quiz-streak">0</b></span>
+          <span>Left <b id="quiz-left">0</b></span>
+        </div>
+        <div class="progress" aria-hidden="true"><div id="quiz-progress"></div></div>
+        <p class="quiz-q" id="quiz-question"></p>
+        <div class="options" id="quiz-options"></div>
+        <form id="quiz-typed" hidden>
+          <label for="typed-answer" style="margin-top:1rem">Your answer</label>
+          <div class="row">
+            <input id="typed-answer" type="text" autocomplete="off" style="flex:1;min-width:200px" placeholder="Type it here…">
+            <button class="btn-primary" type="submit">Check</button>
+          </div>
+        </form>
+        <div class="msg" id="quiz-feedback" role="status" aria-live="polite"></div>
+        <div class="row" style="margin-top:1rem">
+          <button class="btn-primary" id="quiz-next-btn" hidden>Next question →</button>
+          <button class="btn-ghost" id="quiz-quit-btn">Stop quiz</button>
+        </div>
+      </div>
+
+      <div id="quiz-done" hidden>
+        <p class="quiz-q" id="quiz-result"></p>
+        <p class="sub" id="quiz-result-sub" style="margin-top:.5rem"></p>
+        <div class="row">
+          <button class="btn-primary" id="quiz-again-btn">Quiz me again</button>
+          <button class="btn-ghost" data-goto="cards">Back to flashcards</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAKE IT SIMPLE -->
+  <section class="panel" id="panel-simple" role="tabpanel" aria-labelledby="tab-simple">
+    <div class="card">
+      <h2>Make it simple</h2>
+      <p class="sub">Paste a long, confusing chunk of text. Get back the main points in short, basic words.</p>
+      <label for="long-text">The long text</label>
+      <textarea id="long-text" rows="9" placeholder="Paste a paragraph from your textbook, a website, or your teacher's slides here…"></textarea>
+      <div class="row" style="margin-top:1rem">
+        <button class="btn-primary" id="simple-btn">Make it simple</button>
+        <button class="btn-accent" id="super-btn">Super short version</button>
+        <button class="btn-ghost" id="use-notes-btn">Use my notes from the first tab</button>
+      </div>
+      <div class="msg" id="simple-msg" role="status" aria-live="polite"></div>
+
+      <div class="summary-out" id="summary-out">
+        <h3 id="summary-title">The main points</h3>
+        <p class="hint" id="summary-meta"></p>
+        <ul id="summary-list"></ul>
+        <h3 style="margin-top:1.1rem">Key words to remember</h3>
+        <div class="keywords" id="keywords"></div>
+        <div class="row" style="margin-top:1.1rem">
+          <button class="btn-ghost" id="copy-summary-btn">Copy this</button>
+          <button class="btn-ghost" id="summary-cards-btn">Turn these points into flashcards</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMER & PLAN -->
+  <section class="panel" id="panel-timer" role="tabpanel" aria-labelledby="tab-timer">
+    <div class="card">
+      <h2>Study timer</h2>
+      <p class="sub">Short bursts work best. Study until the timer ends, then take a real break — stand up, get water, look away from the screen.</p>
+      <div class="timer-wrap">
+        <div class="ring" role="timer" aria-label="Time left">
+          <svg width="230" height="230" viewBox="0 0 230 230" aria-hidden="true">
+            <circle class="track" cx="115" cy="115" r="102" fill="none" stroke-width="16"></circle>
+            <circle class="bar" id="ring-bar" cx="115" cy="115" r="102" fill="none" stroke-width="16" stroke-linecap="round"></circle>
+          </svg>
+          <div class="time"><b id="time-left">25:00</b><span id="timer-label">ready when you are</span></div>
+        </div>
+        <div>
+          <label>How long?</label>
+          <div class="row" id="presets" style="margin-bottom:1rem">
+            <button class="chip" data-mins="10">10 min</button>
+            <button class="chip" data-mins="15">15 min</button>
+            <button class="chip" data-mins="25" aria-pressed="true">25 min</button>
+            <button class="chip" data-mins="45">45 min</button>
+            <button class="chip" data-mins="5">5 min break</button>
+          </div>
+          <div class="row">
+            <button class="btn-primary" id="timer-toggle">▶ Start</button>
+            <button class="btn-ghost" id="timer-reset">Reset</button>
+          </div>
+          <p class="hint" style="margin-top:1rem" id="timer-stats">Finished study bursts this visit: 0 · Minutes studied: 0</p>
+          <div class="msg" id="timer-msg" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Make a study plan</h2>
+      <p class="sub">Tell it how much time you have. It splits the time into simple steps using your cards.</p>
+      <div class="grid2">
+        <div>
+          <label for="plan-mins">Time you have</label>
+          <select id="plan-mins">
+            <option value="15">15 minutes</option>
+            <option value="30" selected>30 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="60">1 hour</option>
+            <option value="90">1.5 hours</option>
+          </select>
+        </div>
+        <div>
+          <label for="plan-topic">What are you studying? (optional)</label>
+          <input id="plan-topic" type="text" placeholder="e.g. Math test on fractions">
+        </div>
+      </div>
+      <div class="row" style="margin-top:1rem">
+        <button class="btn-accent" id="plan-btn">Make my plan</button>
+      </div>
+      <ol class="plan-list" id="plan-list"></ol>
+    </div>
+
+    <div class="card">
+      <h2>What actually works</h2>
+      <p class="sub">Four things that make studying easier, backed by how memory works.</p>
+      <div class="tips">
+        <div class="tip"><b>🎯 Test yourself</b><p>Quizzing beats re-reading. If you can answer without looking, you know it.</p></div>
+        <div class="tip"><b>🔁 Space it out</b><p>Three short sessions on different days beat one long cram the night before.</p></div>
+        <div class="tip"><b>🗣️ Say it out loud</b><p>Explain it like you're teaching a friend. If you get stuck, that's the part to study.</p></div>
+        <div class="tip"><b>😴 Sleep on it</b><p>Your brain saves what you studied while you sleep. Study a bit, then rest.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>One small session today beats a huge cram tomorrow. You got this. 💪</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- state (this visit only) ---------- */
+  var cards = [];           // {front, back, status: '' | 'known' | 'learning', subject}
+  var subject = "";
+  var flashOrder = [];      // indexes into cards
+  var flashPos = 0;
+  var onlyLearning = false;
+  var summaryPoints = [];
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function showTab(name){
+    tabs.forEach(function(t){
+      var on = t.id === "tab-" + name;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      $("panel-" + t.id.slice(4)).classList.toggle("active", on);
+    });
+    if(name === "cards") renderFlash();
+    if(name === "quiz") renderQuizStart();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ showTab(t.id.slice(4)); });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){ showTab(b.getAttribute("data-goto")); });
+  });
+
+  /* ---------- helpers ---------- */
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function showMsg(el, text, kind){
+    el.textContent = text;
+    el.className = "msg show " + (kind || "ok");
+  }
+  function hideMsg(el){ el.className = "msg"; el.textContent = ""; }
+
+  /* ---------- subjects ---------- */
+  var SUBJECTS = ["Math","Science","Socials","English","French","Drama","Art","Woodwork","Career-Life","Other"];
+  SUBJECTS.forEach(function(s){
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = s;
+    b.setAttribute("aria-pressed","false");
+    b.addEventListener("click", function(){
+      var was = subject === s;
+      subject = was ? "" : s;
+      document.querySelectorAll("#subjects .chip").forEach(function(c){
+        c.setAttribute("aria-pressed", c.textContent === subject ? "true" : "false");
+      });
+    });
+    $("subjects").appendChild(b);
+  });
+
+  /* ---------- turning notes into cards ---------- */
+  function parseLine(line){
+    var s = line.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, "").trim();
+    if(s.length < 3) return null;
+    var seps = [" :: ", " : ", ": ", " = ", " — ", " – ", " -> ", " → "];
+    for(var i = 0; i < seps.length; i++){
+      var idx = s.indexOf(seps[i]);
+      if(idx > 0 && idx < s.length - seps[i].length){
+        return {front: s.slice(0, idx).trim(), back: s.slice(idx + seps[i].length).trim()};
+      }
+    }
+    var q = s.indexOf("? ");
+    if(q > 0) return {front: s.slice(0, q + 1).trim(), back: s.slice(q + 2).trim()};
+    var dash = s.indexOf(" - ");
+    if(dash > 0) return {front: s.slice(0, dash).trim(), back: s.slice(dash + 3).trim()};
+    // No mark: ask what they remember about the start of the line.
+    var words = s.split(/\s+/);
+    var topic = words.slice(0, Math.min(6, words.length)).join(" ").replace(/[.,;]+$/, "");
+    return {front: "What do you remember about: " + topic + "…?", back: s};
+  }
+
+  function addCards(newCards){
+    var seen = {};
+    cards.forEach(function(c){ seen[(c.front + "|" + c.back).toLowerCase()] = true; });
+    var added = 0;
+    newCards.forEach(function(c){
+      if(!c || !c.front || !c.back) return;
+      var key = (c.front + "|" + c.back).toLowerCase();
+      if(seen[key]) return;
+      seen[key] = true;
+      cards.push({front:c.front, back:c.back, status:"", subject:subject});
+      added++;
+    });
+    resetFlashOrder();
+    renderDeck();
+    return added;
+  }
+
+  $("make-btn").addEventListener("click", function(){
+    var text = $("notes").value.trim();
+    if(!text){
+      showMsg($("make-msg"), "Paste some notes in the box first — even a few lines is enough to start.", "warn");
+      $("notes").focus();
+      return;
+    }
+    var parsed = text.split(/\n+/).map(parseLine).filter(Boolean);
+    if(!parsed.length){
+      showMsg($("make-msg"), "Hmm, I couldn't turn that into cards. Try one idea per line, like “Term: what it means”.", "warn");
+      return;
+    }
+    var added = addCards(parsed);
+    if(added === 0){
+      showMsg($("make-msg"), "Those cards are already in your deck — no doubles added.", "warn");
+    } else {
+      showMsg($("make-msg"), "Done! Made " + added + " flashcard" + (added === 1 ? "" : "s") +
+        (subject ? " for " + subject : "") + ". Tap “Start flashcards” below, or paste more notes to add more.", "ok");
+    }
+  });
+
+  var EXAMPLE = [
+    "Photosynthesis: plants make food from sunlight, water, and air",
+    "Capital of France = Paris",
+    "Mitochondria - the part of the cell that makes energy",
+    "What is 7 × 8? 56",
+    "Verb: an action word, like run, jump, or think",
+    "Evaporation: water turning into vapour and rising into the air",
+    "What year did WWII end? 1945",
+    "Fraction: a part of a whole, like 1/2 or 3/4"
+  ].join("\n");
+
+  $("example-btn").addEventListener("click", function(){
+    $("notes").value = EXAMPLE;
+    var added = addCards(EXAMPLE.split("\n").map(parseLine).filter(Boolean));
+    showMsg($("make-msg"), added
+      ? "Example loaded — " + added + " cards from different subjects. Try the Flashcards and Quiz tabs, then delete them and paste your own notes."
+      : "The example cards are already in your deck.", added ? "ok" : "warn");
+  });
+
+  $("manual-btn").addEventListener("click", function(){
+    var front = $("manual-front").value.trim();
+    var back = $("manual-back").value.trim();
+    if(!front || !back){
+      showMsg($("make-msg"), "Fill in both sides of the card — the question and the answer.", "warn");
+      return;
+    }
+    var added = addCards([{front:front, back:back}]);
+    showMsg($("make-msg"), added ? "Card added. Add another, or go flip through your deck." : "That card is already in your deck.", added ? "ok" : "warn");
+    if(added){ $("manual-front").value = ""; $("manual-back").value = ""; $("manual-front").focus(); }
+  });
+  ["manual-front","manual-back"].forEach(function(id){
+    $(id).addEventListener("keydown", function(e){ if(e.key === "Enter") $("manual-btn").click(); });
+  });
+
+  /* ---------- deck list ---------- */
+  function renderDeck(){
+    var q = $("search").value.trim().toLowerCase();
+    var list = $("cardlist");
+    list.innerHTML = "";
+    var shown = 0;
+    cards.forEach(function(c, i){
+      if(q && (c.front + " " + c.back).toLowerCase().indexOf(q) === -1) return;
+      shown++;
+      var li = document.createElement("li");
+      var tag = c.status === "known" ? '<span class="tag known">Know it</span>'
+              : c.status === "learning" ? '<span class="tag learning">Learning</span>'
+              : (c.subject ? '<span class="tag">' + esc(c.subject) + '</span>' : "");
+      li.innerHTML = '<div><div class="q">' + esc(c.front) + '</div><div class="a">' + esc(c.back) + '</div></div>' +
+        tag + '<button class="del btn-danger" aria-label="Delete card: ' + esc(c.front) + '">Delete</button>';
+      li.querySelector(".del").addEventListener("click", function(){
+        cards.splice(i, 1);
+        resetFlashOrder();
+        renderDeck();
+      });
+      list.appendChild(li);
+    });
+    $("deck-empty").hidden = cards.length > 0;
+    if(cards.length && shown === 0){
+      list.innerHTML = '<li><div class="a">No cards match that search.</div></li>';
+    }
+    $("deck-actions").hidden = cards.length === 0;
+    $("deck-count").textContent = cards.length ? "· " + cards.length + " card" + (cards.length === 1 ? "" : "s") : "";
+    var tc = $("tab-count");
+    tc.hidden = cards.length === 0;
+    tc.textContent = cards.length;
+  }
+  $("search").addEventListener("input", renderDeck);
+
+  $("clear-btn").addEventListener("click", function(){
+    if(!cards.length) return;
+    if(this.dataset.armed){
+      cards = []; resetFlashOrder(); renderDeck(); hideMsg($("deck-msg"));
+      this.textContent = "Delete all cards"; delete this.dataset.armed;
+    } else {
+      this.dataset.armed = "1";
+      this.textContent = "Tap again to delete all " + cards.length + " cards";
+      var btn = this;
+      setTimeout(function(){ btn.textContent = "Delete all cards"; delete btn.dataset.armed; }, 4000);
+    }
+  });
+
+  function deckText(){
+    return cards.map(function(c){ return c.front + ": " + c.back; }).join("\n");
+  }
+  $("copy-btn").addEventListener("click", function(){
+    copyText(deckText(), $("deck-msg"), "Copied! Paste your cards anywhere — notes app, doc, or back here next time.");
+  });
+  $("download-btn").addEventListener("click", function(){
+    var blob = new Blob([deckText()], {type:"text/plain"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "my-flashcards.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    showMsg($("deck-msg"), "Downloaded. Next time, paste that file's text back in to rebuild your deck.", "ok");
+  });
+
+  function copyText(text, msgEl, okText){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showMsg(msgEl, okText, "ok"); }
+      catch(e){ showMsg(msgEl, "Copy didn't work here — select the text and copy it by hand.", "warn"); }
+      ta.remove();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showMsg(msgEl, okText, "ok"); }, fallback);
+    } else fallback();
+  }
+
+  /* ---------- flashcards ---------- */
+  function resetFlashOrder(){
+    flashOrder = cards.map(function(_, i){ return i; })
+      .filter(function(i){ return !onlyLearning || cards[i].status === "learning"; });
+    if(flashPos >= flashOrder.length) flashPos = 0;
+  }
+  function currentCard(){
+    if(!flashOrder.length) return null;
+    return cards[flashOrder[flashPos]];
+  }
+  function renderFlash(){
+    var has = cards.length > 0;
+    $("flash-empty").hidden = has;
+    $("flash-area").hidden = !has;
+    if(!has) return;
+    if(!flashOrder.length){
+      $("flash-front").textContent = onlyLearning
+        ? "Nothing here — no cards marked “still learning” right now. 🎉"
+        : "No cards to show.";
+      $("flash-back").textContent = "Tap “Only cards I'm still learning” to see the whole deck again.";
+      $("flash-pos").textContent = "0 / 0";
+      $("flash-progress").style.width = "0%";
+    } else {
+      var c = currentCard();
+      $("flash").classList.remove("flipped");
+      $("flash-front").textContent = c.front;
+      $("flash-back").textContent = c.back;
+      $("flash-pos").textContent = (flashPos + 1) + " / " + flashOrder.length;
+      $("flash-progress").style.width = ((flashPos + 1) / flashOrder.length * 100) + "%";
+    }
+    $("stat-known").textContent = cards.filter(function(c){ return c.status === "known"; }).length;
+    $("stat-learning").textContent = cards.filter(function(c){ return c.status === "learning"; }).length;
+  }
+  function moveFlash(dir){
+    if(!flashOrder.length) return;
+    flashPos = (flashPos + dir + flashOrder.length) % flashOrder.length;
+    renderFlash();
+  }
+  $("flash").addEventListener("click", function(){ this.classList.toggle("flipped"); });
+  $("next-btn").addEventListener("click", function(){ moveFlash(1); });
+  $("prev-btn").addEventListener("click", function(){ moveFlash(-1); });
+  $("shuffle-btn").addEventListener("click", function(){
+    flashOrder = shuffle(flashOrder); flashPos = 0; renderFlash();
+    showMsg($("flash-msg"), "Shuffled. Mixing the order stops you from just memorizing the sequence.", "ok");
+  });
+  function mark(status){
+    var c = currentCard();
+    if(!c) return;
+    c.status = status;
+    renderDeck();
+    var known = cards.filter(function(x){ return x.status === "known"; }).length;
+    if(known === cards.length && cards.length){
+      showMsg($("flash-msg"), "🎉 You marked every card “I know this.” Try the quiz to prove it — then take a break.", "ok");
+      renderFlash();
+      return;
+    }
+    hideMsg($("flash-msg"));
+    if(onlyLearning && status === "known"){
+      resetFlashOrder();
+      renderFlash();
+    } else {
+      moveFlash(1);
+    }
+  }
+  $("know-btn").addEventListener("click", function(){ mark("known"); });
+  $("learning-btn").addEventListener("click", function(){ mark("learning"); });
+  $("only-learning-btn").addEventListener("click", function(){
+    onlyLearning = !onlyLearning;
+    this.setAttribute("aria-pressed", onlyLearning ? "true" : "false");
+    flashPos = 0; resetFlashOrder(); renderFlash();
+  });
+  $("speak-btn").addEventListener("click", function(){
+    var c = currentCard();
+    if(!c) return;
+    if(!("speechSynthesis" in window)){
+      showMsg($("flash-msg"), "Reading out loud isn't available in this browser.", "warn");
+      return;
+    }
+    var flipped = $("flash").classList.contains("flipped");
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(new SpeechSynthesisUtterance(flipped ? c.back : c.front));
+  });
+  document.addEventListener("keydown", function(e){
+    if(!$("panel-cards").classList.contains("active")) return;
+    if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if(e.code === "Space"){ e.preventDefault(); $("flash").classList.toggle("flipped"); }
+    else if(e.key === "ArrowRight") moveFlash(1);
+    else if(e.key === "ArrowLeft") moveFlash(-1);
+  });
+
+  /* ---------- quiz ---------- */
+  var quiz = null; // {queue:[cardIdx], total, score, streak, answered, typed, current, locked}
+
+  function renderQuizStart(){
+    if(quiz) return;
+    $("quiz-play").hidden = true;
+    $("quiz-done").hidden = true;
+    $("quiz-start").hidden = false;
+    var ready = cards.length >= 4;
+    $("quiz-empty").hidden = ready;
+    $("quiz-ready").hidden = !ready;
+    if(!ready){
+      $("quiz-empty-text").textContent = cards.length === 0
+        ? "You need at least 4 cards for a quiz. Make some from your notes first."
+        : "You have " + cards.length + " card" + (cards.length === 1 ? "" : "s") + " — you need at least 4 for a quiz. Add " + (4 - cards.length) + " more.";
+    } else {
+      $("quiz-ready-text").textContent = "Ready? " + cards.length + " questions, one from each of your cards.";
+    }
+  }
+
+  function startQuiz(typed){
+    quiz = {
+      queue: shuffle(cards.map(function(_, i){ return i; })),
+      total: cards.length, score: 0, streak: 0, answered: 0,
+      typed: typed, current: null, locked: false, firstTryRight: 0
+    };
+    $("quiz-start").hidden = true;
+    $("quiz-done").hidden = true;
+    $("quiz-play").hidden = false;
+    nextQuestion();
+  }
+  $("quiz-start-btn").addEventListener("click", function(){ startQuiz(false); });
+  $("quiz-start-typed-btn").addEventListener("click", function(){ startQuiz(true); });
+  $("quiz-again-btn").addEventListener("click", function(){ startQuiz(quiz ? quiz.typed : false); });
+  $("quiz-quit-btn").addEventListener("click", function(){ quiz = null; renderQuizStart(); });
+
+  function nextQuestion(){
+    if(!quiz.queue.length){ finishQuiz(); return; }
+    quiz.current = quiz.queue.shift();
+    quiz.locked = false;
+    var c = cards[quiz.current];
+    $("quiz-question").textContent = c.front;
+    $("quiz-pos").textContent = Math.min(quiz.answered + 1, quiz.total) + " of " + quiz.total;
+    $("quiz-score").textContent = quiz.score;
+    $("quiz-streak").textContent = quiz.streak;
+    $("quiz-left").textContent = quiz.queue.length + 1;
+    $("quiz-progress").style.width = (quiz.answered / quiz.total * 100) + "%";
+    hideMsg($("quiz-feedback"));
+    $("quiz-next-btn").hidden = true;
+
+    var opts = $("quiz-options");
+    opts.innerHTML = "";
+    $("quiz-typed").hidden = !quiz.typed;
+    opts.hidden = quiz.typed;
+    if(quiz.typed){
+      $("typed-answer").value = "";
+      $("typed-answer").focus();
+    } else {
+      var wrong = shuffle(cards.filter(function(_, i){ return i !== quiz.current; })).slice(0, 3);
+      shuffle(wrong.concat([c])).forEach(function(opt){
+        var b = document.createElement("button");
+        b.className = "option"; b.type = "button"; b.textContent = opt.back;
+        b.addEventListener("click", function(){ answerChoice(b, opt === c); });
+        opts.appendChild(b);
+      });
+    }
+  }
+
+  function settle(right){
+    var c = cards[quiz.current];
+    quiz.locked = true;
+    if(right){
+      quiz.score += 10 + Math.min(quiz.streak, 5) * 2;
+      quiz.streak++;
+      quiz.answered++;
+      if(c.status !== "known"){ c.status = "known"; }
+      showMsg($("quiz-feedback"),
+        ["✅ Correct! Nice.", "✅ That's it!", "✅ Right — keep going."][Math.floor(Math.random() * 3)] +
+        (quiz.streak >= 3 ? " " + quiz.streak + " in a row! 🔥" : ""), "ok");
+    } else {
+      quiz.streak = 0;
+      c.status = "learning";
+      quiz.queue.push(quiz.current); // ask it again later
+      showMsg($("quiz-feedback"), "❌ Not quite. The answer is: “" + c.back + "” — it'll come back later in this quiz so you can get it right.", "warn");
+    }
+    renderDeck();
+    $("quiz-score").textContent = quiz.score;
+    $("quiz-streak").textContent = quiz.streak;
+    $("quiz-left").textContent = quiz.queue.length;
+    $("quiz-progress").style.width = (quiz.answered / quiz.total * 100) + "%";
+    $("quiz-next-btn").hidden = false;
+    $("quiz-next-btn").textContent = quiz.queue.length ? "Next question →" : "See my result →";
+    $("quiz-next-btn").focus();
+  }
+
+  function answerChoice(btn, right){
+    if(quiz.locked) return;
+    var c = cards[quiz.current];
+    document.querySelectorAll("#quiz-options .option").forEach(function(o){
+      o.disabled = true;
+      if(o.textContent === c.back) o.classList.add("correct");
+    });
+    if(!right) btn.classList.add("wrong");
+    settle(right);
+  }
+
+  function normalize(s){
+    return s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  $("quiz-typed").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!quiz || quiz.locked) return;
+    var guess = normalize($("typed-answer").value);
+    if(!guess) return;
+    var answer = normalize(cards[quiz.current].back);
+    // Accept exact, or when the key words of the answer are all in the guess (or the reverse).
+    var stop = {the:1,a:1,an:1,of:1,to:1,in:1,is:1,it:1,and:1,or:1,that:1,for:1,on:1,with:1};
+    var keyWords = answer.split(" ").filter(function(w){ return w.length > 2 && !stop[w]; });
+    var hits = keyWords.filter(function(w){ return guess.indexOf(w) !== -1; }).length;
+    var right = guess === answer || answer.indexOf(guess) !== -1 ||
+      (keyWords.length > 0 && hits / keyWords.length >= 0.7);
+    settle(right);
+  });
+  $("quiz-next-btn").addEventListener("click", nextQuestion);
+
+  function finishQuiz(){
+    $("quiz-play").hidden = true;
+    $("quiz-done").hidden = false;
+    $("quiz-result").textContent = "🎉 Quiz done! Score: " + quiz.score;
+    $("quiz-result-sub").textContent =
+      "You answered all " + quiz.total + " cards. Cards you missed are marked “still learning” — flip through just those, then quiz again. Each round gets easier.";
+    quiz = null;
+  }
+
+  /* ---------- make it simple ---------- */
+  var SIMPLE_WORDS = {
+    "approximately":"about","utilize":"use","utilise":"use","demonstrate":"show","demonstrates":"shows",
+    "sufficient":"enough","numerous":"many","purchase":"buy","require":"need","requires":"needs",
+    "therefore":"so","however":"but","consequently":"so","furthermore":"also","additionally":"also",
+    "in order to":"to","due to the fact that":"because","a large number of":"many","in the event that":"if",
+    "prior to":"before","subsequent to":"after","in spite of":"even with","is able to":"can",
+    "are able to":"can","attempt":"try","obtain":"get","assist":"help","commence":"start",
+    "conclude":"end","individuals":"people","residence":"home","occupation":"job","significant":"big",
+    "essential":"needed","primary":"main","initial":"first","final":"last","frequently":"often",
+    "immediately":"right away","perhaps":"maybe","certainly":"for sure","regarding":"about",
+    "concerning":"about","possess":"have","contain":"have","contains":"has","consist of":"be made of",
+    "consists of":"is made of","occur":"happen","occurs":"happens","occurred":"happened",
+    "prevent":"stop","reduce":"lower","increase":"raise","decrease":"lower","approximately.":"about."
+  };
+  function simplify(sentence){
+    var s = " " + sentence.trim() + " ";
+    Object.keys(SIMPLE_WORDS).sort(function(a,b){ return b.length - a.length; }).forEach(function(k){
+      var re = new RegExp("\\b" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi");
+      s = s.replace(re, SIMPLE_WORDS[k]);
+    });
+    s = s.trim().replace(/\s+/g, " ");
+    // Drop bracketed asides — they usually aren't the main point.
+    s = s.replace(/\s*\([^)]{0,80}\)/g, "");
+    if(s && !/[.!?]$/.test(s)) s += ".";
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  var STOP = {};
+  ("the a an and or but if then else of to in on at for with by from as is are was were be been being " +
+   "it its this that these those i you he she we they them his her their our your my me him us " +
+   "not no do does did have has had will would can could should may might must than too very just " +
+   "also into over under after before between about through during each other more most such only own same so").split(" ")
+   .forEach(function(w){ STOP[w] = true; });
+
+  function summarize(text, maxPoints){
+    var clean = text.replace(/\s+/g, " ").trim();
+    var sentences = clean.match(/[^.!?]+[.!?]+/g) || [clean];
+    sentences = sentences.map(function(s){ return s.trim(); }).filter(function(s){ return s.split(/\s+/).length >= 4; });
+    if(!sentences.length) return null;
+
+    var freq = {};
+    clean.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).forEach(function(w){
+      if(w.length > 3 && !STOP[w]) freq[w] = (freq[w] || 0) + 1;
+    });
+    var scored = sentences.map(function(s, i){
+      var words = s.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/);
+      var score = 0;
+      words.forEach(function(w){ if(freq[w]) score += freq[w]; });
+      score = score / Math.max(words.length, 1);
+      if(i === 0) score *= 1.4;                 // first sentence usually states the topic
+      if(words.length > 32) score *= 0.7;        // very long sentences are rarely the simple point
+      return {s:s, i:i, score:score};
+    });
+    var picked = scored.slice().sort(function(a,b){ return b.score - a.score; })
+      .slice(0, Math.min(maxPoints, sentences.length))
+      .sort(function(a,b){ return a.i - b.i; })
+      .map(function(x){ return simplify(x.s); });
+
+    var keyWords = Object.keys(freq).sort(function(a,b){ return freq[b] - freq[a]; }).slice(0, 8);
+    return {points:picked, keyWords:keyWords,
+            fromWords: clean.split(/\s+/).length,
+            toWords: picked.join(" ").split(/\s+/).length};
+  }
+
+  function runSimple(maxPoints, title){
+    var text = $("long-text").value.trim();
+    if(text.split(/\s+/).filter(Boolean).length < 25){
+      showMsg($("simple-msg"), "Paste a bit more text — at least a few sentences — so there's something to shrink.", "warn");
+      $("long-text").focus();
+      return;
+    }
+    var result = summarize(text, maxPoints);
+    if(!result){
+      showMsg($("simple-msg"), "I couldn't find full sentences in that. Try pasting a paragraph with periods.", "warn");
+      return;
+    }
+    hideMsg($("simple-msg"));
+    summaryPoints = result.points;
+    $("summary-title").textContent = title;
+    var pct = Math.max(0, Math.round((1 - result.toWords / result.fromWords) * 100));
+    $("summary-meta").innerHTML = "Shrunk from " + result.fromWords + " words to " + result.toWords +
+      ' words — <span class="shrink">' + pct + "% shorter</span>, same main points.";
+    $("summary-list").innerHTML = result.points.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("");
+    $("keywords").innerHTML = result.keyWords.map(function(w){ return "<span>" + esc(w) + "</span>"; }).join("");
+    $("summary-out").classList.add("show");
+  }
+  $("simple-btn").addEventListener("click", function(){ runSimple(5, "The main points"); });
+  $("super-btn").addEventListener("click", function(){ runSimple(3, "Super short version"); });
+  $("use-notes-btn").addEventListener("click", function(){
+    var notes = $("notes").value.trim();
+    if(!notes){
+      showMsg($("simple-msg"), "The notes box on the first tab is empty — paste something there, or paste text here.", "warn");
+      return;
+    }
+    $("long-text").value = notes;
+    runSimple(5, "The main points");
+  });
+  $("copy-summary-btn").addEventListener("click", function(){
+    copyText(summaryPoints.map(function(p){ return "- " + p; }).join("\n"),
+      $("simple-msg"), "Copied! Paste the short version into your notes.");
+  });
+  $("summary-cards-btn").addEventListener("click", function(){
+    var parsed = summaryPoints.map(parseLine).filter(Boolean);
+    var added = addCards(parsed);
+    showMsg($("simple-msg"), added
+      ? "Made " + added + " flashcards from these points. Check the Flashcards tab."
+      : "Those points are already in your deck.", added ? "ok" : "warn");
+  });
+
+  /* ---------- timer ---------- */
+  var CIRC = 2 * Math.PI * 102;
+  var ringBar = $("ring-bar");
+  ringBar.style.strokeDasharray = CIRC;
+  ringBar.style.strokeDashoffset = 0;
+
+  var timer = {total: 25 * 60, left: 25 * 60, running: false, id: null, isBreak: false};
+  var burstsDone = 0, minutesStudied = 0;
+
+  function fmt(sec){
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function renderTimer(){
+    $("time-left").textContent = fmt(timer.left);
+    ringBar.style.strokeDashoffset = CIRC * (1 - timer.left / timer.total);
+    ringBar.style.stroke = timer.isBreak ? "var(--accent)" : "var(--teal)";
+    $("timer-toggle").textContent = timer.running ? "⏸ Pause" : (timer.left < timer.total ? "▶ Keep going" : "▶ Start");
+    $("timer-label").textContent = timer.running
+      ? (timer.isBreak ? "break time — relax" : "focus time — you got this")
+      : (timer.left === 0 ? "done!" : "ready when you are");
+    $("timer-stats").textContent = "Finished study bursts this visit: " + burstsDone +
+      " · Minutes studied: " + minutesStudied;
+  }
+  function beep(){
+    try{
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.25, 0.5].forEach(function(delay){
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = 880; o.type = "sine";
+        g.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + delay + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.22);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + delay); o.stop(ctx.currentTime + delay + 0.25);
+      });
+    }catch(e){ /* no sound available — the on-screen message still shows */ }
+  }
+  function stopTimer(){ timer.running = false; clearInterval(timer.id); timer.id = null; }
+  function setTimer(mins, isBreak){
+    stopTimer();
+    timer.total = timer.left = mins * 60;
+    timer.isBreak = !!isBreak;
+    hideMsg($("timer-msg"));
+    renderTimer();
+  }
+  document.querySelectorAll("#presets .chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      document.querySelectorAll("#presets .chip").forEach(function(c){ c.removeAttribute("aria-pressed"); });
+      chip.setAttribute("aria-pressed", "true");
+      var mins = parseInt(chip.getAttribute("data-mins"), 10);
+      setTimer(mins, mins === 5);
+    });
+  });
+  $("timer-toggle").addEventListener("click", function(){
+    if(timer.running){ stopTimer(); renderTimer(); return; }
+    if(timer.left === 0) timer.left = timer.total;
+    timer.running = true;
+    hideMsg($("timer-msg"));
+    renderTimer();
+    timer.id = setInterval(function(){
+      timer.left--;
+      if(timer.left <= 0){
+        timer.left = 0;
+        stopTimer();
+        beep();
+        if(timer.isBreak){
+          showMsg($("timer-msg"), "Break's over. Pick your next burst and go again — small steps.", "ok");
+        } else {
+          burstsDone++;
+          minutesStudied += Math.round(timer.total / 60);
+          showMsg($("timer-msg"), "🎉 Burst done! Take a 5-minute break — stand up, water, look away from the screen. Then decide: one more burst, or stop while it's going well.", "ok");
+        }
+      }
+      renderTimer();
+    }, 1000);
+  });
+  $("timer-reset").addEventListener("click", function(){
+    stopTimer(); timer.left = timer.total; hideMsg($("timer-msg")); renderTimer();
+  });
+  renderTimer();
+
+  /* ---------- study plan ---------- */
+  $("plan-btn").addEventListener("click", function(){
+    var mins = parseInt($("plan-mins").value, 10);
+    var topic = $("plan-topic").value.trim();
+    var n = cards.length;
+    var warm = Math.max(2, Math.round(mins * 0.1));
+    var flip = Math.round(mins * 0.4);
+    var quizM = Math.round(mins * 0.3);
+    var review = Math.max(2, mins - warm - flip - quizM);
+    var steps = [
+      {text: "Warm up: read through " + (n ? "your " + n + " cards" : "your notes") + " once, no pressure. Just look.", mins: warm},
+      {text: n
+        ? "Flashcards: flip through the deck. Say each answer out loud before flipping. Mark the hard ones “still learning.”"
+        : "Make flashcards: paste your notes on the first tab and turn them into cards.", mins: flip},
+      {text: n >= 4
+        ? "Quiz yourself. Wrong answers come back — that's the point. Aim to beat your last score."
+        : "Test yourself: cover the answers and try to say them from memory. No peeking.", mins: quizM},
+      {text: "Hard ones only: flip through just the cards you're still learning, then explain the topic out loud like you're teaching it.", mins: review},
+      {text: "Stop. Take a real break. Coming back later today or tomorrow will lock it in better than pushing on tired.", mins: 5}
+    ];
+    $("plan-list").innerHTML =
+      (topic ? '<li><div>Studying: <b>' + esc(topic) + "</b> — " + mins + ' minutes total, then a break.</div></li>' : "") +
+      steps.map(function(s){
+        return "<li><div>" + esc(s.text) + '</div><span class="mins">' + s.mins + " min</span></li>";
+      }).join("");
+  });
+
+  renderDeck();
+})();
+</script>
+</body>
+</html>
